@@ -115,12 +115,27 @@ function chooseVideo(selected) {
   message('正在读取视频…');
 }
 
+function rejectVideo(reason) {
+  if (!file) return;
+  file = undefined;
+  player.removeAttribute('src');
+  player.load();
+  URL.revokeObjectURL(videoUrl);
+  videoUrl = undefined;
+  canvas.width = 1280;
+  canvas.height = 720;
+  field('resolution').textContent = '示例 · 1280 × 720';
+  readSettings();
+  message(reason, true);
+}
+
 player.addEventListener('loadeddata', () => {
-  if (!file || !player.videoWidth || !player.videoHeight || !Number.isFinite(player.duration) || player.duration <= 0) {
-    file = undefined;
-    controls();
-    message('无法读取视频尺寸或时长，请换一个视频。', true);
-    return;
+  if (!file) return;
+  if (!player.videoWidth || !player.videoHeight) {
+    return rejectVideo('没有可解码的画面。若原片有画面，可能是 HEVC（H.265）等编码不受当前浏览器支持。请另存为 H.264 + AAC 的 MP4 后重新导入。');
+  }
+  if (!Number.isFinite(player.duration) || player.duration <= 0) {
+    return rejectVideo('无法确定视频时长。请用原剪辑工具重新导出为 H.264 + AAC 的 MP4。');
   }
   const { width, height } = canvasSize(player.videoWidth, player.videoHeight);
   canvas.width = width;
@@ -136,12 +151,7 @@ player.addEventListener('loadeddata', () => {
   settingsChanged();
 });
 player.addEventListener('error', () => {
-  file = undefined;
-  canvas.width = 1280;
-  canvas.height = 720;
-  field('resolution').textContent = '示例 · 1280 × 720';
-  readSettings();
-  message('无法播放这个文件。可尝试 H.264 + AAC 的 MP4。', true);
+  rejectVideo('浏览器无法读取或解码这个文件。请尝试 H.264 + AAC 的 MP4。');
 });
 
 function tick() {
