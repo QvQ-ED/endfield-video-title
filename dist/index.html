@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="在浏览器中给视频加上终末地风格白色大字，保留原声并导出。">
+  <meta name="theme-color" content="#121613">
+  <title>终末地 · 视频标题工坊</title>
+  <link rel="icon" href="./mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./studio.css">
+  <script type="module" src="./studio.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="brand"><div class="mark" aria-hidden="true"></div><div>FIELD TYPE <small>VIDEO TITLE STUDIO</small></div></div>
+    <span class="private">本地处理 · 视频不上传</span>
+  </header>
+  <main>
+    <section class="intro" aria-labelledby="page-title">
+      <p class="eyebrow">VIDEO TITLE EDITOR / 终末地风格</p>
+      <h1 id="page-title">视频标题工坊<span>.</span></h1>
+      <p>把白色大字叠进视频。调整排版与出场时间，保留原声导出。</p>
+    </section>
+    <div class="workbench">
+      <section class="monitor" aria-labelledby="preview-title">
+        <div class="panel-head"><h2 id="preview-title">画面预览</h2><span id="resolution">示例 · 1280 × 720</span></div>
+        <div class="screen" id="drop-zone">
+          <canvas id="preview" width="1280" height="720" role="img" aria-label="视频和标题的合成预览"></canvas>
+          <video id="player" playsinline preload="metadata" hidden></video>
+        </div>
+        <div class="transport">
+          <button id="play" type="button" disabled>播放</button>
+          <input id="scrub" type="range" min="0" max="10" value="0" step="0.01" aria-label="播放进度" disabled>
+          <output id="clock">00:00 / 00:00</output>
+        </div>
+        <div class="source">
+          <div><strong id="filename">尚未选择视频</strong><small>支持浏览器可播放的 MP4、WebM 等格式</small></div>
+          <label class="file-button">选择视频<input id="video-file" type="file" accept="video/*,.mp4,.webm,.mov,.m4v"></label>
+        </div>
+      </section>
+      <aside class="controls" aria-labelledby="settings-title">
+        <div class="panel-head"><h2 id="settings-title">标题设置</h2><span>TYPE / MOTION</span></div>
+        <fieldset id="settings">
+          <label>白色大字<input id="title-text" maxlength="30" value="终末地" placeholder="输入主标题"></label>
+          <label>渐隐第二行<input id="second-text" maxlength="45" value="开拓序章" placeholder="可留空"></label>
+          <label>装饰小字<input id="detail-text" maxlength="64" value="FIELD OPERATIONS / PROTOCOL 01" placeholder="可留空"></label>
+          <div class="split">
+            <label>横向位置 <output id="position-x-value">50%</output><input id="position-x" type="range" min="3" max="97" value="50"></label>
+            <label>纵向位置 <output id="position-y-value">50%</output><input id="position-y" type="range" min="5" max="95" value="50"></label>
+          </div>
+          <div class="split">
+            <label>大字尺寸 <output id="size-value">24%</output><input id="size" type="range" min="6" max="42" value="24"></label>
+            <label>底影 <output id="shadow-value">35%</output><input id="shadow" type="range" min="0" max="85" value="35"></label>
+          </div>
+          <details id="timing">
+            <summary>出现时间与淡入淡出</summary>
+            <div class="times">
+              <label>开始（秒）<input id="start" type="number" min="0" step="0.01" value="0"></label>
+              <label>结束（秒）<input id="end" type="number" min="0" step="0.01" value="10"></label>
+              <label>淡入淡出（秒）<input id="fade" type="number" min="0" max="10" step="0.1" value="0"></label>
+            </div>
+          </details>
+          <details>
+            <summary>使用自己的字体</summary>
+            <p class="hint">导入有权使用的 TTF、OTF、WOFF 或 WOFF2 字体，文件留在本机。</p>
+            <input id="font-file" type="file" accept=".ttf,.otf,.woff,.woff2" aria-label="导入本地字体">
+            <button id="reset-font" class="subtle" type="button" disabled>恢复默认字体</button>
+          </details>
+        </fieldset>
+        <div class="export">
+          <div class="export-actions">
+            <select id="format" aria-label="导出格式"></select>
+            <button id="export" type="button" disabled>导出视频</button>
+            <button id="cancel" type="button" hidden>取消</button>
+          </div>
+          <progress id="progress" max="1" value="0" aria-label="导出进度" hidden></progress>
+          <a id="download" class="download" hidden>下载成片</a>
+          <p id="status" role="status">选择本地视频后即可导出。</p>
+        </div>
+      </aside>
+    </div>
+  </main>
+  <footer><span>FIELD TYPE STUDIO</span><span>非官方同人工具 · 推荐在桌面 Chrome / Edge 使用</span></footer>
+</body>
+</html>

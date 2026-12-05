@@ -1,0 +1,60 @@
+@import url('./fonts/900.css');
+:root{color-scheme:dark;--bg:#111412;--panel:#191d19;--line:#373e33;--muted:#abb3a3;--ink:#f2f2e8;--acid:#e5fa69;font:16px/1.5 system-ui,"Microsoft YaHei",sans-serif}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink)}
+button,input,select{font:inherit}
+button,select,.file-button,summary{cursor:pointer}
+button,select,.file-button,.download{border:1px solid var(--line);border-radius:3px;padding:.5rem .8rem;background:#232922;color:var(--ink);font-weight:700;white-space:nowrap}
+button:disabled{cursor:not-allowed;opacity:.48}
+:focus-visible,.file-button:focus-within{outline:2px solid var(--acid);outline-offset:3px}
+.masthead,footer{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.9rem clamp(1rem,5vw,4.5rem);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:.65rem;font-weight:900;letter-spacing:.13em}
+.brand small{display:block;color:var(--muted);font:600 .65rem/1.35 ui-monospace,monospace;letter-spacing:.15em}
+.mark{width:1.45rem;height:1.4rem;background:var(--acid);clip-path:polygon(0 58%,40% 0,100% 0,59% 100%,0 100%);}
+.private{font-size:.82rem;color:var(--acid);border:1px solid #4b542e;padding:.35rem .6rem}
+main{max-width:1480px;margin:auto;padding:clamp(1rem,4vw,3rem) clamp(1rem,5vw,4.5rem) 3rem}
+.intro{padding-bottom:1.5rem}
+.eyebrow,.panel-head span,footer{font:600 .78rem/1.5 ui-monospace,monospace;letter-spacing:.12em;color:var(--muted)}
+.eyebrow{color:var(--acid);margin:0 0 .55rem}
+h1{font-size:clamp(2.5rem,7vw,5rem);line-height:1.02;letter-spacing:-.065em;margin:0;font-weight:950}
+h1 span{color:var(--acid)}
+.intro p:last-child{margin:.85rem 0 0;color:var(--muted)}
+.workbench{display:grid;grid-template-columns:minmax(0,1fr) minmax(310px,365px);gap:1rem;align-items:start}
+.monitor,.controls{border:1px solid var(--line);background:var(--panel);min-width:0}
+.panel-head{min-height:3.2rem;padding:.65rem 1rem;display:flex;justify-content:space-between;align-items:center;gap:.6rem;border-bottom:1px solid var(--line)}
+.panel-head h2{margin:0;font-size:1rem}
+.screen{aspect-ratio:16/9;display:grid;place-items:center;position:relative;background:#080b09;overflow:hidden}
+.screen.dragging{outline:3px solid var(--acid);outline-offset:-3px}
+canvas{position:absolute;width:100%;height:100%;object-fit:contain}
+.transport,.source{display:flex;align-items:center;gap:.75rem;padding:.7rem 1rem}
+.transport input{min-width:0;flex:1}
+#clock{white-space:nowrap;font:600 .76rem ui-monospace,monospace;color:var(--muted)}
+.source{border-top:1px solid var(--line);justify-content:space-between;min-height:4.4rem}
+.source div{min-width:0}
+.source strong,.source small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.source small,.hint,#status{color:var(--muted);font-size:.84rem}
+.file-button{position:relative;overflow:hidden}
+.file-button input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}
+fieldset{display:grid;gap:.8rem;margin:0;border:0;padding:1rem;min-width:0}
+label{display:block;font-size:.875rem;font-weight:700}
+input:not([type=range],[type=file]){display:block;width:100%;min-width:0;margin-top:.25rem;background:#111611;color:var(--ink);border:1px solid var(--line);border-radius:3px;padding:.4rem .55rem}
+input[type=range]{display:block;width:100%;accent-color:var(--acid);margin:.3rem 0 0}
+.transport input[type=range]{margin:0}
+.split,.times{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem}
+.times{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:.65rem}
+.split output{float:right;color:var(--acid);font:600 .76rem/1.7 ui-monospace,monospace}
+details{border-top:1px solid var(--line);padding:.55rem 0 0}
+summary{font-size:.875rem;color:var(--muted)}
+#font-file{width:100%;font-size:.8rem}
+.subtle{padding:.18rem .45rem;font-size:.78rem;margin-top:.5rem}
+.export{border-top:1px solid var(--line);padding:.8rem 1rem}
+.export-actions{display:flex;align-items:stretch;gap:.5rem}
+.export-actions #export,.download{flex:1;background:var(--acid);color:#111610;border-color:var(--acid);text-align:center}
+#status{margin:.55rem 0 0;min-height:1.3rem}
+#status.error{color:#ffae9b}
+progress,.download{width:100%;margin-top:.55rem;accent-color:var(--acid)}
+.download{display:block;text-decoration:none}
+footer{border-top:1px solid var(--line);border-bottom:0}
+@media(max-width:850px){.workbench{grid-template-columns:1fr}}
+@media(max-width:480px){.transport,.source,.panel-head{padding-inline:.65rem}footer{align-items:flex-start;flex-direction:column}}
