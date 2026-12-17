@@ -1,25 +1,25 @@
 @import url('./fonts/900.css');
-:root{color-scheme:dark;--bg:#111412;--panel:#191d19;--line:#373e33;--muted:#abb3a3;--ink:#f2f2e8;--acid:#e5fa69;font:16px/1.5 system-ui,"Microsoft YaHei",sans-serif}
+:root{--bg:#e7e8e6;--panel:#f9faf8;--line:#c9ccc9;--muted:#565c5c;--ink:#17191a;--acid:#ffe000;font:16px/1.5 Arial,"Microsoft YaHei",sans-serif}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink)}
 button,input,select{font:inherit}
 button,select,.file-button,summary{cursor:pointer}
-button,select,.file-button,.download{border:1px solid var(--line);border-radius:3px;padding:.5rem .8rem;background:#232922;color:var(--ink);font-weight:700;white-space:nowrap}
+button,select,.file-button,.download{border:1px solid var(--line);border-radius:3px;padding:.5rem .8rem;background:#fff;color:var(--ink);font-weight:700;white-space:nowrap}
 button:disabled{cursor:not-allowed;opacity:.48}
 :focus-visible,.file-button:focus-within{outline:2px solid var(--acid);outline-offset:3px}
-.masthead,footer{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.9rem clamp(1rem,5vw,4.5rem);border-bottom:1px solid var(--line)}
-.brand{display:flex;align-items:center;gap:.65rem;font-weight:900;letter-spacing:.13em}
-.brand small{display:block;color:var(--muted);font:600 .65rem/1.35 ui-monospace,monospace;letter-spacing:.15em}
-.mark{width:1.45rem;height:1.4rem;background:var(--acid);clip-path:polygon(0 58%,40% 0,100% 0,59% 100%,0 100%);}
-.private{font-size:.82rem;color:var(--acid);border:1px solid #4b542e;padding:.35rem .6rem}
-main{max-width:1480px;margin:auto;padding:clamp(1rem,4vw,3rem) clamp(1rem,5vw,4.5rem) 3rem}
-.intro{padding-bottom:1.5rem}
-.eyebrow,.panel-head span,footer{font:600 .78rem/1.5 ui-monospace,monospace;letter-spacing:.12em;color:var(--muted)}
-.eyebrow{color:var(--acid);margin:0 0 .55rem}
-h1{font-size:clamp(2.5rem,7vw,5rem);line-height:1.02;letter-spacing:-.065em;margin:0;font-weight:950}
-h1 span{color:var(--acid)}
-.intro p:last-child{margin:.85rem 0 0;color:var(--muted)}
+.masthead,.brand,.intro{display:flex;align-items:center}
+.masthead{justify-content:space-between;border-bottom:1px solid var(--line);background:#fafbf9;padding:12px 4vw}
+.brand{gap:12px;font-size:1.25rem;letter-spacing:-.04em;font-weight:1000;line-height:1}
+.brand small{display:block;font:700 .68rem/1.6 monospace;letter-spacing:.12em}
+.masthead a{color:inherit;font-weight:700;text-decoration:none;border-bottom:3px solid var(--acid)}
+body{background-image:radial-gradient(#c9cbc9 .7px,transparent .8px);background-size:12px 12px}
+main{max-width:1550px;margin:auto;padding:24px 4vw 40px}
+.intro{gap:24px;margin-bottom:20px}
+h1{font:900 clamp(1.75rem,3vw,3.2rem)/1.25 "Noto Sans SC",sans-serif;margin:0;letter-spacing:-.055em}
+h1 span{margin-left:.4em;border-left:4px solid #141414;padding-left:.5em;font:700 .62em/1 Arial,"Microsoft YaHei",sans-serif;letter-spacing:.01em;vertical-align:middle}
+.stripes{flex:1;height:10px;background:repeating-linear-gradient(-55deg,#bcbfbc 0 2px,transparent 2px 6px)}
+.panel-head span{font:600 .78rem monospace;letter-spacing:.05em}
 .workbench{display:grid;grid-template-columns:minmax(0,1fr) minmax(310px,365px);gap:1rem;align-items:start}
 .monitor,.controls{border:1px solid var(--line);background:var(--panel);min-width:0}
 .panel-head{min-height:3.2rem;padding:.65rem 1rem;display:flex;justify-content:space-between;align-items:center;gap:.6rem;border-bottom:1px solid var(--line)}
@@ -38,12 +38,12 @@ canvas{position:absolute;width:100%;height:100%;object-fit:contain}
 .file-button input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}
 fieldset{display:grid;gap:.8rem;margin:0;border:0;padding:1rem;min-width:0}
 label{display:block;font-size:.875rem;font-weight:700}
-input:not([type=range],[type=file]){display:block;width:100%;min-width:0;margin-top:.25rem;background:#111611;color:var(--ink);border:1px solid var(--line);border-radius:3px;padding:.4rem .55rem}
-input[type=range]{display:block;width:100%;accent-color:var(--acid);margin:.3rem 0 0}
+input:not([type=range],[type=file]){display:block;width:100%;min-width:0;margin-top:.25rem;background:#f0f1ef;color:var(--ink);border:1px solid var(--line);border-radius:3px;padding:.4rem .55rem}
+input[type=range]{display:block;width:100%;accent-color:#212323;margin:.3rem 0 0}
 .transport input[type=range]{margin:0}
 .split,.times{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem}
 .times{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:.65rem}
-.split output{float:right;color:var(--acid);font:600 .76rem/1.7 ui-monospace,monospace}
+.split output{float:right;color:#151718;font:600 .76rem/1.7 ui-monospace,monospace}
 details{border-top:1px solid var(--line);padding:.55rem 0 0}
 summary{font-size:.875rem;color:var(--muted)}
 #font-file{width:100%;font-size:.8rem}
@@ -52,9 +52,26 @@ summary{font-size:.875rem;color:var(--muted)}
 .export-actions{display:flex;align-items:stretch;gap:.5rem}
 .export-actions #export,.download{flex:1;background:var(--acid);color:#111610;border-color:var(--acid);text-align:center}
 #status{margin:.55rem 0 0;min-height:1.3rem}
-#status.error{color:#ffae9b}
+#status.error{color:#aa3015}
 progress,.download{width:100%;margin-top:.55rem;accent-color:var(--acid)}
 .download{display:block;text-decoration:none}
-footer{border-top:1px solid var(--line);border-bottom:0}
+button,select,.file-button,.download,input{border-radius:0!important}
+.panel-head{background:#222425;color:#fff}
+.panel-head h2{display:flex;align-items:center;gap:.6rem}
+.panel-head h2:before{content:"";width:5px;height:17px;background:var(--acid);transform:skew(-16deg)}
+.file-button,#export,.download{clip-path:polygon(0 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%);padding:.7rem 1.25rem}
+.file-button{background:var(--acid);border:none}
+.file-button:hover,#export:enabled:hover,.download:hover{background:#ffcb00}
+#export:disabled{opacity:1;background:#dedfda;border-color:#dedfda;color:#656861}
+.transport{background:#282b2d;color:white}
+.transport button{background:transparent;border-color:#777;color:white}
+#clock{color:#eee}
+.transport input[type=range]{accent-color:var(--acid)}
+.source{padding:1rem}
+.controls{box-shadow:0 5px 14px #1417170c}
+summary{color:var(--ink);font-weight:700}
+#status:empty{display:none}
+#status.error{color:#aa3015}
+:focus-visible,.file-button:focus-within{outline-color:#1774bc}
 @media(max-width:850px){.workbench{grid-template-columns:1fr}}
-@media(max-width:480px){.transport,.source,.panel-head{padding-inline:.65rem}footer{align-items:flex-start;flex-direction:column}}
+@media(max-width:480px){.transport,.source,.panel-head{padding-inline:.65rem}.file-button{padding:.6rem}.intro{gap:10px}.panel-head span{font-size:.7rem}}

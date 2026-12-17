@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="在浏览器中给视频加上终末地风格白色大字，保留原声并导出。">
-  <meta name="theme-color" content="#121613">
+  <meta name="theme-color" content="#f0f1ef">
   <title>终末地 · 视频标题工坊</title>
   <link rel="icon" href="./mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./studio.css">
@@ -12,15 +12,11 @@
 </head>
 <body>
   <header class="masthead">
-    <div class="brand"><div class="mark" aria-hidden="true"></div><div>FIELD TYPE <small>VIDEO TITLE STUDIO</small></div></div>
-    <span class="private">本地处理 · 视频不上传</span>
+    <div class="brand"><img src="./mark.svg" width="42" height="42" alt=""><div>FIELD TYPE<small>VIDEO TITLE STUDIO</small></div></div>
+    <a href="https://github.com/QvQ-ED/endfield-video-title" target="_blank" rel="noopener">GitHub ↗</a>
   </header>
   <main>
-    <section class="intro" aria-labelledby="page-title">
-      <p class="eyebrow">VIDEO TITLE EDITOR / 终末地风格</p>
-      <h1 id="page-title">视频标题工坊<span>.</span></h1>
-      <p>把白色大字叠进视频。调整排版与出场时间，保留原声导出。</p>
-    </section>
+    <div class="intro"><h1>终末地<span>视频标题工坊</span></h1><div class="stripes"></div></div>
     <div class="workbench">
       <section class="monitor" aria-labelledby="preview-title">
         <div class="panel-head"><h2 id="preview-title">画面预览</h2><span id="resolution">示例 · 1280 × 720</span></div>
@@ -34,16 +30,16 @@
           <output id="clock">00:00 / 00:00</output>
         </div>
         <div class="source">
-          <div><strong id="filename">尚未选择视频</strong><small>推荐 H.264 + AAC 的 MP4；H.265 取决于浏览器</small></div>
-          <label class="file-button">选择视频<input id="video-file" type="file" accept="video/*,.mp4,.webm,.mov,.m4v"></label>
+          <div><strong id="filename">拖入视频到预览区</strong><small>MP4（H.264） / WebM</small></div>
+          <label class="file-button">＋ 选择视频<input id="video-file" type="file" accept="video/*,.mp4,.webm,.mov,.m4v"></label>
         </div>
       </section>
       <aside class="controls" aria-labelledby="settings-title">
-        <div class="panel-head"><h2 id="settings-title">标题设置</h2><span>TYPE / MOTION</span></div>
+        <div class="panel-head"><h2 id="settings-title">标题设置</h2><span>TYPOGRAPHY</span></div>
         <fieldset id="settings">
           <label>白色大字<input id="title-text" maxlength="30" value="终末地" placeholder="输入主标题"></label>
           <label>渐隐第二行<input id="second-text" maxlength="45" value="开拓序章" placeholder="可留空"></label>
-          <label>装饰小字<input id="detail-text" maxlength="64" value="FIELD OPERATIONS / PROTOCOL 01" placeholder="可留空"></label>
+          <label>装饰小字<input id="detail-text" maxlength="64" value="TALOS-II  /  VALLEY IV" placeholder="可留空"></label>
           <div class="split">
             <label>横向位置 <output id="position-x-value">50%</output><input id="position-x" type="range" min="3" max="97" value="50"></label>
             <label>纵向位置 <output id="position-y-value">50%</output><input id="position-y" type="range" min="5" max="95" value="50"></label>
@@ -62,7 +58,7 @@
           </details>
           <details>
             <summary>使用自己的字体</summary>
-            <p class="hint">导入有权使用的 TTF、OTF、WOFF 或 WOFF2 字体，文件留在本机。</p>
+            <p class="hint">TTF / OTF / WOFF / WOFF2</p>
             <input id="font-file" type="file" accept=".ttf,.otf,.woff,.woff2" aria-label="导入本地字体">
             <button id="reset-font" class="subtle" type="button" disabled>恢复默认字体</button>
           </details>
@@ -75,11 +71,10 @@
           </div>
           <progress id="progress" max="1" value="0" aria-label="导出进度" hidden></progress>
           <a id="download" class="download" hidden>下载成片</a>
-          <p id="status" role="status">选择本地视频后即可导出。</p>
+          <p id="status" role="status"></p>
         </div>
       </aside>
     </div>
   </main>
-  <footer><span>FIELD TYPE STUDIO</span><span>非官方同人工具 · 推荐在桌面 Chrome / Edge 使用</span></footer>
 </body>
 </html>

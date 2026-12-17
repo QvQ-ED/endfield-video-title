@@ -1,27 +1,93 @@
 import { titleOpacity } from './model.js';
 
+const landscape = document.createElement('canvas');
 function sample(ctx, width, height) {
-  const gradient = ctx.createLinearGradient(0, 0, width, height);
-  gradient.addColorStop(0, '#343d28');
-  gradient.addColorStop(.51, '#202820');
-  gradient.addColorStop(1, '#0a100e');
-  ctx.fillStyle = gradient;
-  ctx.fillRect(0, 0, width, height);
-  ctx.strokeStyle = '#a0b0842e';
-  ctx.lineWidth = 1.5;
-  for (let index = -2; index < 18; index += 1) {
-    const offset = index * height * .066;
-    ctx.beginPath();
-    ctx.moveTo(0, height * .22 + offset);
-    ctx.bezierCurveTo(width * .30, height * .08 + offset, width * .45, height * .8 + offset, width, height * .34 + offset);
-    ctx.stroke();
+  if (landscape.width !== width || landscape.height !== height) {
+    landscape.width = width;
+    landscape.height = height;
+    drawValley(landscape.getContext('2d'));
   }
-  ctx.fillStyle = '#c6db7e';
-  ctx.fillRect(width * .055, height * .085, width * .034, 2);
-  ctx.font = `600 ${height * .02}px monospace`;
-  ctx.fillStyle = '#d9e2c4';
-  ctx.fillText('FIELD OPERATIONS', width * .055, height * .125);
-  ctx.fillText('SAMPLE FRAME', width * .055, height * .92);
+  ctx.drawImage(landscape, 0, 0);
+}
+
+function drawValley(scene) {
+  const sky = scene.createLinearGradient(0, 0, 0, 720);
+  sky.addColorStop(0, '#738e9e');
+  sky.addColorStop(.42, '#e9e7d9');
+  sky.addColorStop(1, '#929c97');
+  scene.fillStyle = sky;
+  scene.fillRect(0, 0, 1280, 720);
+  scene.fillStyle = '#fff9e0';
+  scene.beginPath();
+  scene.arc(945, 172, 82, 0, Math.PI * 2);
+  scene.fill();
+  let seed = 42;
+  function noise() {
+    seed = seed * 16807 % 2147483647;
+    return seed / 2147483647 - .5;
+  }
+  function ridge(points, color) {
+    scene.fillStyle = color;
+    scene.beginPath();
+    scene.moveTo(0, 720);
+    let drift = 0;
+    for (let pixel = 0; pixel < 1280; pixel++) {
+      const step = pixel / 80;
+      const index = Math.floor(step);
+      drift = drift * .94 + noise() * 5;
+      scene.lineTo(pixel, points[index] + (points[index+1] - points[index]) * (step - index) + drift);
+    }
+    scene.lineTo(1280, 720);
+    scene.fill();
+  }
+  ridge([170,230,160,220,230,180,275,255,293,245,320,225,270,207,130,190,110], '#a0aaa8');
+  ridge([220,165,275,267,350,285,365,348,390,374,345,390,355,294,266,300,220], '#74868b');
+  ridge([255,317,306,398,404,463,510,477,505,455,452,408,384,398,358,338,310], '#4a6069');
+  ridge([366,389,470,489,520,545,567,598,605,555,549,512,463,440,444,384,368], '#31444d');
+  scene.strokeStyle = '#1c2930';
+  scene.fillStyle = '#1c2930';
+  for (const [left, base, scale] of [[201,575,1],[1045,505,.51],[1160,442,.72]]) {
+    scene.save();
+    scene.translate(left,base);
+    scene.scale(scale,scale);
+    scene.lineWidth = 6;
+    for (const side of [-1,1]) {
+      scene.beginPath();
+      scene.moveTo(side*38,0);
+      scene.lineTo(side*9,-405);
+      scene.stroke();
+    }
+    for (let level = 0; level < 10; level++) {
+      const spread = 36 - level*2.8;
+      scene.lineWidth = 3;
+      scene.beginPath();
+      scene.moveTo(-spread,-level*40);
+      scene.lineTo(spread-2,-level*40-40);
+      scene.lineTo(2-spread,-level*40-40);
+      scene.lineTo(spread,-level*40);
+      scene.stroke();
+    }
+    for (const arm of [334,389]) {
+      scene.fillRect(-64,-arm,128,8);
+      scene.lineWidth = 1.5;
+      for (const side of [-1,1]) {
+        scene.beginPath();
+        scene.moveTo(side*60,-arm);
+        scene.quadraticCurveTo(side*290,130-arm,side*660,-arm+70);
+        scene.stroke();
+      }
+    }
+    scene.fillStyle = '#ffce33';
+    scene.fillRect(-10,-410,20,9);
+    scene.restore();
+  }
+  ridge([454,490,544,556,586,584,632,655,671,636,611,552,512,487,458,421,406], '#18242b');
+  const pixels = scene.getImageData(0,0,1280,720);
+  for (let offset=0; offset<pixels.data.length; offset+=4) {
+    const grain = noise()*12;
+    for (let channel=0; channel<3; channel++) pixels.data[offset+channel] += grain;
+  }
+  scene.putImageData(pixels,0,0);
 }
 
 function setFont(ctx, size, family, weight) {
