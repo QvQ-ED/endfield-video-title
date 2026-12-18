@@ -3,7 +3,7 @@ async page => {
   await page.locator('#video-file').setInputFiles('.qa/audio-only.mp4');
   await page.waitForFunction(() => document.querySelector('#status').classList.contains('error'));
   const status = await page.locator('#status').textContent();
-  if (!status.includes('没有可解码的画面') || !status.includes('H.264')) {
+  if (!status.includes('没有视频画面')) {
     throw new Error(`Missing conversion guidance: ${status}`);
   }
   if (await page.locator('#export').isEnabled()) throw new Error('An audio-only file cannot be exported');

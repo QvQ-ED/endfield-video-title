@@ -13,6 +13,8 @@ const supported = typeof MediaRecorder !== 'undefined' && typeof AudioContext !=
   ? formats(mime => MediaRecorder.isTypeSupported(mime)) : [];
 let file;
 let videoUrl;
+let converter;
+let converted = false;
 let downloadUrl;
 let job;
 let frame;
@@ -38,7 +40,7 @@ function clock(seconds) {
 }
 
 function ready() {
-  return Boolean(file && player.readyState >= 2 && Number.isFinite(player.duration) && player.duration > 0);
+  return Boolean(file && !converter && player.readyState >= 2 && Number.isFinite(player.duration) && player.duration > 0);
 }
 
 function render() {
@@ -56,7 +58,7 @@ function controls() {
   field('format').disabled = !!job || !supported.length;
   field('settings').disabled = !!job;
   field('video-file').disabled = !!job;
-  field('cancel').hidden = !job;
+  field('cancel').hidden = !job && !converter;
 }
 
 function readSettings() {
@@ -97,10 +99,12 @@ function clearResult() {
 
 function chooseVideo(selected) {
   if (!selected || job) return;
-  if (selected.type && !selected.type.startsWith('video/') && !/\.(mp4|webm|mov|m4v|ogv|mkv)$/i.test(selected.name)) {
+  if (selected.type && !selected.type.startsWith('video/') && !/\.(mp4|webm|mov|m4v|ogv|mkv|avi|ts|hevc|265)$/i.test(selected.name)) {
     message('请选择一个视频文件。', true);
     return;
   }
+  stopConversion();
+  converted = false;
   player.pause();
   if (videoUrl) URL.revokeObjectURL(videoUrl);
   clearResult();
@@ -115,8 +119,49 @@ function chooseVideo(selected) {
   message('正在读取视频…');
 }
 
+function stopConversion() {
+  converter?.terminate();
+  converter = undefined;
+}
+
+function convertVideo() {
+  if (!file || converter || job) return;
+  if (converted) return rejectVideo('转码后仍无法播放，请检查文件或更换浏览器。');
+  if (file.size > 512 * 1024 * 1024) return rejectVideo('本机自动转码限 512 MB，请先截取较短的片段。');
+  converted = true;
+  player.pause();
+  player.removeAttribute('src');
+  player.load();
+  URL.revokeObjectURL(videoUrl);
+  videoUrl = undefined;
+  field('resolution').textContent = '本地转码中';
+  message('正在加载转码组件，首次约 32 MB…');
+  const mp4 = Boolean(player.canPlayType('video/mp4; codecs="avc1.42E01E, mp4a.40.2"'));
+  try {
+    const worker = new Worker(new URL('./convert.js', import.meta.url));
+    converter = worker;
+    controls();
+    worker.onerror = () => {
+      if (converter === worker) rejectVideo('无法运行本地转码，请刷新或尝试较短的视频。');
+    };
+    worker.onmessage = ({ data }) => {
+      if (converter !== worker) return;
+      if (data.failure) return rejectVideo(data.failure);
+      if (!data.bytes) return message(`正在本地转码 ${data.percent}%`);
+      stopConversion();
+      videoUrl = URL.createObjectURL(new Blob([data.bytes], { type: mp4 ? 'video/mp4' : 'video/webm' }));
+      player.src = videoUrl;
+      player.load();
+    };
+    worker.postMessage({ source: file, mp4 });
+  } catch {
+    rejectVideo('当前浏览器无法启动本地转码。');
+  }
+}
+
 function rejectVideo(reason) {
   if (!file) return;
+  stopConversion();
   file = undefined;
   player.removeAttribute('src');
   player.load();
@@ -130,12 +175,12 @@ function rejectVideo(reason) {
 }
 
 player.addEventListener('loadeddata', () => {
-  if (!file) return;
+  if (!file || converter) return;
   if (!player.videoWidth || !player.videoHeight) {
-    return rejectVideo('没有可解码的画面。若原片有画面，可能是 HEVC（H.265）等编码不受当前浏览器支持。请另存为 H.264 + AAC 的 MP4 后重新导入。');
+    return convertVideo();
   }
   if (!Number.isFinite(player.duration) || player.duration <= 0) {
-    return rejectVideo('无法确定视频时长。请用原剪辑工具重新导出为 H.264 + AAC 的 MP4。');
+    return convertVideo();
   }
   const { width, height } = canvasSize(player.videoWidth, player.videoHeight);
   canvas.width = width;
@@ -148,11 +193,10 @@ player.addEventListener('loadeddata', () => {
   if (supported.length && (width !== player.videoWidth || height !== player.videoHeight)) {
     info = `导出分辨率为 ${width} × ${height}，保持原画面方向。`;
   }
+  if (converted) info = '转码完成。' + info;
   settingsChanged();
 });
-player.addEventListener('error', () => {
-  rejectVideo('浏览器无法读取或解码这个文件。请尝试 H.264 + AAC 的 MP4。');
-});
+player.addEventListener('error', convertVideo);
 
 function tick() {
   render();
@@ -222,7 +266,10 @@ field('reset-font').addEventListener('click', () => {
   message('已恢复默认字体。');
 });
 
-field('cancel').addEventListener('click', () => job?.abort());
+field('cancel').addEventListener('click', () => {
+  if (converter) rejectVideo('已取消转码。');
+  else job?.abort();
+});
 document.addEventListener('visibilitychange', () => {
   if (document.hidden && job) job.abort(new Error('已退出导出：请保持此标签页在前台再试。'));
 });
