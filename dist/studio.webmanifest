@@ -1,0 +1,13 @@
+{
+  "name": "终末地 · 视频标题工坊",
+  "short_name": "视频标题工坊",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#f0f1ef",
+  "background_color": "#e7e8e6",
+  "icons": [
+    { "src": "./engineering-192.png", "type": "image/png", "sizes": "192x192" },
+    { "src": "./engineering-512.png", "type": "image/png", "sizes": "512x512" }
+  ]
+}
