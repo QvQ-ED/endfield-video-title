@@ -124,7 +124,7 @@ function rejectVideo(reason) {
   videoUrl = undefined;
   canvas.width = 1280;
   canvas.height = 720;
-  field('resolution').textContent = '示例 · 1280 × 720';
+  field('resolution').textContent = '';
   readSettings();
   message(reason, true);
 }
